@@ -275,8 +275,9 @@ The build:
 - copies the game wrappers to `docs/game-content/`, plus CSS, JS, assets, and covers;
 - rewrites links to be relative, so it works at a custom domain, a user site
   (`https://<user>.github.io/`), or a project site (`https://<user>.github.io/<repo>/`);
-- swaps the chat widget and `/api` calls for static shims
-  (`public/js/static-site.js` and `public/js/static-chat.js`);
+- swaps the Socket.IO client and `/api` calls for static shims
+  (`public/js/static-site.js` and `public/js/static-chat.js`), with serverless
+  live lobby chat over MQTT/WSS (`public/js/mqtt.min.js`);
 - adds `.nojekyll` so GitHub serves the files untouched.
 
 To publish:
@@ -288,16 +289,18 @@ To publish:
 5. GitHub publishes the site at `https://<user>.github.io/<repo>/` after a minute or two.
 
 What works on the static build: the home page, library search/filter/sort, every game,
-fullscreen, display names, and a per-browser play counter stored in `localStorage`.
-Every game wrapper is included, including the jsDelivr embeds, so those still need
+fullscreen, display names, a per-browser play counter stored in `localStorage`, and
+live lobby chat (messages, typing indicators, and online presence) via public MQTT
+over WebSockets (`wss://broker.emqx.io:8084/mqtt` with HiveMQ fallback). Every game
+wrapper is included, including the jsDelivr embeds, so those still need
 `cdn.jsdelivr.net` (and the other host domains listed above) to be reachable.
 
 What needs a server and is replaced or disabled on GitHub Pages:
 
 | Feature | Static behaviour |
 | --- | --- |
-| Live chat / presence | Replaced with an "offline" panel |
-| Online player counts | Always `0` |
+| Live chat / presence | Serverless MQTT over WebSockets (`wss://`), synced between online peers + local history |
+| Global/home online counts | Live on `/chat` and `/play/<slug>`; `0` on `/` until a chat view connects |
 | Play counts | Starts from `data/games.json`, then counts locally per browser |
 | Admin panel | Disabled; `/admin` explains the static build |
 | Uploads / edits | Disabled; edit locally and rebuild |

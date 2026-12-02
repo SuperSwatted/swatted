@@ -76,6 +76,19 @@
     return loading;
   }
 
+  function liveCount(room) {
+    var counts = window.SwattedStaticRooms;
+    return counts && typeof counts[room] === 'number' ? counts[room] : 0;
+  }
+
+  function totalLive() {
+    var counts = window.SwattedStaticRooms;
+    if (!counts) return 0;
+    return Object.keys(counts).reduce(function (sum, key) {
+      return sum + (Number(counts[key]) || 0);
+    }, 0);
+  }
+
   function gamesWithPlays() {
     return loadGames().then(function (games) {
       var local = readPlays();
@@ -85,7 +98,7 @@
           copy[key] = game[key];
         });
         copy.plays = (Number(game.plays) || 0) + (Number(local[game.slug]) || 0);
-        copy.online = 0;
+        copy.online = liveCount('game:' + game.slug);
         return copy;
       });
     });
@@ -108,13 +121,18 @@
         var plays = games.reduce(function (total, game) {
           return total + (Number(game.plays) || 0);
         }, 0);
-        return json({ games: games.length, online: 0, plays: plays });
+        return json({ games: games.length, online: totalLive(), plays: plays });
       }
       if (/\/api\/rooms\/?$/.test(path)) {
         return json({
-          global: 0,
+          global: liveCount('global'),
           games: games.map(function (game) {
-            return { slug: game.slug, title: game.title, emoji: game.emoji, online: 0 };
+            return {
+              slug: game.slug,
+              title: game.title,
+              emoji: game.emoji,
+              online: liveCount('game:' + game.slug),
+            };
           }),
         });
       }
