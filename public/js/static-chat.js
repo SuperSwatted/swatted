@@ -261,16 +261,21 @@
 
     function syncLiveCounts() {
       var now = Date.now();
+      var total = 0;
       Object.keys(liveCounts).forEach(function (k) {
         delete liveCounts[k];
       });
       Object.keys(state.peersByRoom).forEach(function (room) {
         var users = activeUsersForRoom(room);
         liveCounts[room] = users.length;
+        total += users.length;
       });
       if (state.joined && currentName() && !liveCounts[state.room]) {
         liveCounts[state.room] = Math.max(1, activeUsersForRoom(state.room).length);
+        total = Math.max(total, liveCounts[state.room]);
       }
+      var headerEl = document.querySelector('[data-header-online]');
+      if (headerEl) headerEl.textContent = String(total);
       if (now && typeof options.onPresence === 'function') {
         options.onPresence(activeUsersForRoom(state.room));
       }
@@ -538,6 +543,7 @@
       state.joined = true;
       state.lastAnnouncedRoom = state.room;
       publishPresence(state.room);
+      if (!state.messages.length) renderEmpty();
       renderUsers();
 
       if (!rejoining) {
