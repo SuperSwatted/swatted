@@ -1,0 +1,10 @@
+# Caddy gets and renews HTTPS certificates automatically and proxies WebSockets.
+# Replace example.com with your domain. List each subdomain you created in DNS.
+swatted.example.com,
+admin.swatted.example.com,
+chat.swatted.example.com,
+games.swatted.example.com,
+play.swatted.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}

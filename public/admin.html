@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Swatted</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#060706">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body data-page="admin">
+  <div id="site-header"></div>
+
+  <main class="container admin-page">
+    <div class="admin-login" id="adminLoading">
+      <span class="loader"></span>
+    </div>
+
+    <section class="admin-login" id="adminLogin" hidden>
+      <div class="login-card">
+        <div class="login-logo"><img src="/assets/logo.png" alt="Swatted"></div>
+        <span class="eyebrow">Restricted area</span>
+        <h1>Admin <em style="color:var(--lime);font-style:normal;">access.</em></h1>
+        <p>Log in to add games, replace files, and manage the arcade.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label class="field-label" for="adminPassword">Password</label>
+            <input class="input" id="adminPassword" name="password" type="password" placeholder="Enter admin password" autocomplete="current-password" required>
+          </div>
+          <div class="form-error" id="loginError" hidden></div>
+          <button class="btn btn-primary btn-wide" type="submit" id="loginBtn">Log in <span>→</span></button>
+        </form>
+        <div class="login-note">
+          Set <code>ADMIN_PASSWORD</code> in your <code>.env</code> file before going live.
+          On a fresh local install the password is in the server console and README.
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="adminDashboard" hidden>
+      <div class="admin-head">
+        <div>
+          <span class="eyebrow"><span class="live-dot"></span> Command center</span>
+          <h1>The <em>arcade.</em></h1>
+          <p>Upload a game, manage the library, and watch the lobbies fill up.</p>
+        </div>
+        <div class="admin-head-actions">
+          <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">Log out</button>
+          <button class="btn btn-primary" type="button" id="addGameBtn">+ Add game</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Games live</span>
+          <div class="stat-value" data-admin-stat="games">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total plays</span>
+          <div class="stat-value" data-admin-stat="plays">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">In chat now</span>
+          <div class="stat-value lime" data-admin-stat="online">0</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Active lobbies</span>
+          <div class="stat-value" data-admin-stat="lobbies">0</div>
+        </div>
+      </div>
+
+      <div class="admin-section-head">
+        <h2>Game library</h2>
+        <span id="adminListMeta">Loading...</span>
+      </div>
+
+      <div class="admin-list" id="adminList">
+        <div class="admin-empty"><span class="loader" style="margin:auto;"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="adminModals"></div>
+</body>
+</html>

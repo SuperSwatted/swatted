@@ -1,0 +1,204 @@
+[
+  {
+    "slug": "ks2-teams",
+    "title": "KS2 Teams",
+    "description": "Team-based Counter-Strike-style FPS in the browser. Pick a side, grab a loadout, and fight through quick rounds.",
+    "category": "Multiplayer",
+    "tags": [
+      "fps",
+      "shooter",
+      "counter-strike",
+      "teams",
+      "online"
+    ],
+    "accent": "#4f8cff",
+    "emoji": "💥",
+    "featured": false,
+    "cover": null,
+    "plays": 1,
+    "createdAt": "2026-12-02T15:55:02.000Z"
+  },
+  {
+    "slug": "ragdoll-freefall",
+    "title": "Ragdoll Freefall",
+    "description": "Flop, bounce, and tumble a ragdoll down an endless drop. Pure physics chaos — there's no wrong way to fall.",
+    "category": "Arcade",
+    "tags": [
+      "ragdoll",
+      "physics",
+      "falling",
+      "casual"
+    ],
+    "accent": "#c084fc",
+    "emoji": "🤸",
+    "featured": false,
+    "cover": null,
+    "plays": 0,
+    "createdAt": "2026-12-02T15:55:01.000Z"
+  },
+  {
+    "slug": "level-67",
+    "title": "Level 67",
+    "description": "A bite-sized browser challenge from the Classroom Center arcade. Jump in and see how far you get.",
+    "category": "Arcade",
+    "tags": [
+      "platformer",
+      "challenge",
+      "casual",
+      "single-player"
+    ],
+    "accent": "#38bdf8",
+    "emoji": "🕹️",
+    "featured": false,
+    "cover": null,
+    "plays": 0,
+    "createdAt": "2026-12-02T15:55:00.000Z"
+  },
+  {
+    "slug": "truck-jumper",
+    "title": "Truck Jumper",
+    "description": "Take a monster truck over ramps, hills, and whatever else is in the way. Clear each course without flipping in this side-scrolling stunt driver.",
+    "category": "Arcade",
+    "tags": [
+      "driving",
+      "truck",
+      "stunts",
+      "physics",
+      "single-player"
+    ],
+    "accent": "#ff8a2b",
+    "emoji": "🚚",
+    "featured": false,
+    "cover": null,
+    "plays": 0,
+    "createdAt": "2026-12-02T15:45:00.000Z"
+  },
+  {
+    "slug": "undisputed-mma",
+    "title": "Undisputed MMA",
+    "description": "Step into the cage for a browser MMA bout. Strike, grapple, and finish the fight with a roster of fighters ready to go the distance.",
+    "category": "Action",
+    "tags": [
+      "fighting",
+      "mma",
+      "combat",
+      "sports",
+      "single-player"
+    ],
+    "accent": "#e5484d",
+    "emoji": "🥊",
+    "featured": false,
+    "cover": null,
+    "plays": 0,
+    "createdAt": "2026-12-02T15:45:01.000Z"
+  },
+  {
+    "slug": "cs-online",
+    "title": "CS Online",
+    "description": "Counter-Strike-style browser FPS. Pick a side, buy your loadout, and fight for the objective in quick rounds.",
+    "category": "Multiplayer",
+    "tags": [
+      "fps",
+      "shooter",
+      "counter-strike",
+      "online"
+    ],
+    "accent": "#f0a92e",
+    "emoji": "🔫",
+    "featured": false,
+    "cover": null,
+    "plays": 0,
+    "createdAt": "2026-12-02T15:45:02.000Z"
+  },
+  {
+    "slug": "getting-over-it",
+    "title": "Getting Over It",
+    "description": "The rage-inducing hammer-climbing Scratch remake. One slip and you lose everything. Not the original Steam release.",
+    "category": "Arcade",
+    "tags": [
+      "rage",
+      "climbing",
+      "physics",
+      "scratch",
+      "single-player"
+    ],
+    "accent": "#f5a623",
+    "emoji": "🔨",
+    "featured": false,
+    "cover": null,
+    "plays": 8,
+    "createdAt": "2026-12-01T21:16:59.375Z"
+  },
+  {
+    "slug": "r6-siege",
+    "title": "R6 Siege",
+    "description": "Fan-made browser tactical shooter with online rooms. Pick an operator, reinforce, breach, and defuse. Not affiliated with Ubisoft.",
+    "category": "Multiplayer",
+    "tags": [
+      "fps",
+      "tactical",
+      "shooter",
+      "online",
+      "fan-made"
+    ],
+    "accent": "#4f7cff",
+    "emoji": "🛡️",
+    "featured": false,
+    "cover": null,
+    "plays": 8,
+    "createdAt": "2026-12-01T21:07:56.479Z"
+  },
+  {
+    "slug": "krunker-io",
+    "title": "Krunker.io",
+    "description": "Fast-paced browser FPS with classes, custom weapons, and online matches. Jump in and frag.",
+    "category": "Multiplayer",
+    "tags": [
+      "fps",
+      "shooter",
+      "multiplayer",
+      "online"
+    ],
+    "accent": "#ffb02e",
+    "emoji": "🎯",
+    "featured": false,
+    "cover": null,
+    "plays": 5,
+    "createdAt": "2026-12-01T20:26:31.027Z"
+  },
+  {
+    "slug": "nitro-car",
+    "title": "Nitro.car",
+    "description": "Fast-paced car football, live online. Jump into 1v1 to 4v4 matches with real players, or squad up with friends.",
+    "category": "Multiplayer",
+    "tags": [
+      "multiplayer",
+      "soccer",
+      "racing",
+      "cars",
+      "online"
+    ],
+    "accent": "#ff5c3d",
+    "emoji": "🚗",
+    "featured": true,
+    "cover": null,
+    "plays": 15,
+    "createdAt": "2026-11-30T22:03:42.938Z"
+  },
+  {
+    "slug": "aim-lab",
+    "title": "Aim Lab",
+    "description": "Thirty seconds. As many targets as you can hit. Track your accuracy and beat your best.",
+    "category": "Action",
+    "tags": [
+      "reflex",
+      "quick"
+    ],
+    "accent": "#ffb15c",
+    "emoji": "🎯",
+    "featured": false,
+    "cover": null,
+    "plays": 847,
+    "createdAt": "2026-11-21T18:00:00.000Z"
+  }
+]

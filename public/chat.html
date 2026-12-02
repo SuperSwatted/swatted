@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lobby — Swatted Chat</title>
+  <meta name="description" content="Hang out in the Swatted global lobby or jump into a live game room. Pick a display name and chat with everyone playing.">
+  <meta name="theme-color" content="#060706">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/js/chat.js" defer></script>
+  <script src="/js/chat-page.js" defer></script>
+</head>
+<body data-page="chat">
+  <div id="site-header"></div>
+
+  <main class="container chat-page">
+    <div class="chat-page-head">
+      <div>
+        <span class="eyebrow"><span class="live-dot"></span> Live rooms</span>
+        <h1>The <em>lobby.</em></h1>
+        <p>Pick a room, pick a name, and talk to whoever is around. Game rooms are shared with everyone playing that game.</p>
+      </div>
+      <a class="btn btn-primary" href="/games">Find a game <span>→</span></a>
+    </div>
+
+    <div class="chat-layout">
+      <aside class="room-panel">
+        <div class="room-panel-head">
+          <span class="rail-title"><span class="live-dot"></span> Lobbies</span>
+          <p>Global chat + every game room.</p>
+        </div>
+        <div class="room-list" id="roomList">
+          <div class="rail-empty">Finding lobbies...</div>
+        </div>
+        <div style="padding: 10px 12px; border-top: 1px solid var(--line);">
+          <a class="btn btn-ghost btn-sm btn-wide" href="/games">Start a game lobby →</a>
+        </div>
+      </aside>
+
+      <section class="chat-surface" id="chatMount" aria-label="Lobby chat"></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

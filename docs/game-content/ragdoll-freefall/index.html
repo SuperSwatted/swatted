@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ragdoll Freefall</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0d0812;color:#f3f7ff;font:16px system-ui,sans-serif}
+p{position:absolute;inset:auto 0 45%;text-align:center;margin:0;padding:0 24px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<script>
+// The Classroom Center embed is a Google Sites wrapper that stays blank outside
+// its parent page. The actual game HTML lives in this XML, so load that instead.
+// Writing it into this page (rather than an iframe) keeps a real document URL,
+// which the Unity loader needs for its relative asset paths.
+(async function () {
+  var source = "https://cdn.jsdelivr.net/npm/nxd-xm-1@1.0.2/r8.xml";
+  try {
+    var response = await fetch(source, { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    var xml = await response.text();
+    var match = xml.match(/<!\[CDATA\[([\s\S]*?)\]\]>/);
+    if (!match) throw new Error("game HTML was not found");
+    document.open();
+    document.write(match[1]);
+    document.close();
+  } catch (error) {
+    console.error("Ragdoll Freefall did not load", error);
+    var note = document.createElement("p");
+    note.innerHTML = 'Ragdoll Freefall could not load. Reload the page, or open the source at <a href="https://sites.google.com/classroom.center/view-1/new-games/ragdoll-freefall" target="_blank" rel="noopener">Classroom Center</a>.';
+    document.body.textContent = "";
+    document.body.appendChild(note);
+  }
+})();
+</script>
+</body>
+</html>

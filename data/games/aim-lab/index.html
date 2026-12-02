@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aim Lab</title>
+<style>
+  :root{--bg:#080705;--panel:#11120e;--line:rgba(255,255,255,.09);--text:#f6f3eb;--muted:#958f83;--accent:#ffb15c;--lime:#c6ff3d;--mono:"Cascadia Code",Consolas,monospace}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(900px 600px at 50% 0,rgba(255,177,92,.08),transparent 60%),var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;user-select:none}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(black,transparent 85%)}
+  .game{width:min(92vmin,660px);padding:14px;display:flex;flex-direction:column;gap:10px}
+  .hud{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 2px}
+  .brand{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(255,177,92,.7);animation:pulse 2s infinite}
+  .stats{display:flex;gap:16px}
+  .stat{text-align:right}.stat span{display:block;color:var(--muted);font-family:var(--mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase}.stat b{font-family:var(--mono);font-size:19px;line-height:1.1}
+  .stat.best b{color:var(--accent)}
+  .stage{position:relative;width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#080906;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .arena{position:absolute;inset:0;cursor:crosshair;touch-action:none;overflow:hidden}
+  .arena::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at 50% 50%,black,transparent 85%)}
+  .target{position:absolute;z-index:2;display:grid;place-items:center;border:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 8%,#ffb15c 9% 30%,#d97925 31% 48%,rgba(255,177,92,.18) 49% 68%,transparent 69%);filter:drop-shadow(0 0 14px rgba(255,177,92,.45));cursor:crosshair;animation:target-in .12s ease both;padding:0}
+  .target::after{content:"";width:6px;height:6px;border-radius:50%;background:#2a1607;box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+  .target:active{transform:scale(.94)}
+  .timer-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07);z-index:4}
+  .timer-bar{height:100%;width:100%;background:var(--accent);box-shadow:0 0 14px rgba(255,177,92,.6);transition:width .1s linear}
+  .overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:rgba(8,7,5,.86);backdrop-filter:blur(7px);transition:opacity .28s ease,visibility .28s ease}
+  .overlay.hide{opacity:0;visibility:hidden}
+  .kicker{color:var(--accent);font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+  .overlay h1{margin:12px 0;font-size:clamp(3rem,10vmin,5.2rem);font-weight:950;line-height:.82;letter-spacing:-.07em;text-transform:uppercase}
+  .overlay h1 em{font-style:normal;color:var(--accent)}
+  .overlay p{max-width:330px;margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.6}
+  .overlay .btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;border:0;border-radius:9px;background:var(--accent);color:#1a1004;font-size:12px;font-weight:800;cursor:pointer;transition:.18s ease}
+  .overlay .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .result-grid{display:flex;gap:18px;margin:0 0 18px}
+  .result-grid div{text-align:center}.result-grid span{display:block;color:var(--muted);font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase}.result-grid b{font-family:var(--mono);font-size:22px}
+  .hint{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 3px;color:#6c665b;font-family:var(--mono);font-size:8px;letter-spacing:.05em}
+  @keyframes pulse{50%{opacity:.35}}
+  @keyframes target-in{from{transform:scale(.55);opacity:0}}
+  @media(max-height:680px){.game{width:min(84vmin,600px);gap:7px;padding:8px}.hint{display:none}}
+</style>
+</head>
+<body>
+<div class="game">
+  <header class="hud">
+    <div class="brand"><i></i> Aim Lab</div>
+    <div class="stats">
+      <div class="stat"><span>Score</span><b id="score">0</b></div>
+      <div class="stat"><span>Accuracy</span><b id="acc">—</b></div>
+      <div class="stat best"><span>Best</span><b id="best">0</b></div>
+    </div>
+  </header>
+  <div class="stage">
+    <div class="arena" id="arena">
+      <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+    </div>
+    <div class="overlay" id="overlay">
+      <span class="kicker">Action // 08</span>
+      <h1>Aim<br><em>Lab</em></h1>
+      <p>Thirty seconds. Hit as many targets as you can. Every miss counts against your accuracy.</p>
+      <button class="btn" id="startBtn" type="button">Start drill <span>→</span></button>
+    </div>
+  </div>
+  <footer class="hint">
+    <span>Click or tap the targets · 30 second drill</span>
+    <span id="status">Click start when ready</span>
+  </footer>
+</div>
+<script>
+(function(){
+  const arena=document.getElementById('arena'),scoreEl=document.getElementById('score'),accEl=document.getElementById('acc'),bestEl=document.getElementById('best');
+  const overlay=document.getElementById('overlay'),overlayTitle=document.getElementById('overlayTitle'),overlayText=document.getElementById('overlayText'),startBtn=document.getElementById('startBtn'),statusEl=document.getElementById('status'),timerBar=document.getElementById('timerBar');
+  const DURATION=30000;
+  let target=null,score=0,hits=0,misses=0,running=false,startedAt=0,endAt=0,raf=null,lastSpawn=0;
+  let best=0;try{best=Number(localStorage.getItem('swatted-aim-best'))||0}catch(e){}
+  bestEl.textContent=best;
+  function accuracy(){const total=hits+misses;return total?Math.round(hits/total*100):0}
+  function updateHUD(){
+    scoreEl.textContent=score;
+    accEl.textContent=(hits+misses)?accuracy()+'%':'—';
+    timerBar.style.width=Math.max(0,Math.min(100,(endAt-Date.now())/DURATION*100))+'%';
+  }
+  function removeTarget(){if(target){target.remove();target=null}}
+  function spawnTarget(){
+    removeTarget();
+    const rect=arena.getBoundingClientRect();
+    if(rect.width<10)return;
+    const size=Math.max(30,52-(30-Math.max(0,(endAt-Date.now())/1000))*.45);
+    const pad=8;
+    const x=pad+Math.random()*(rect.width-size-pad*2);
+    const y=pad+Math.random()*(rect.height-size-pad*2);
+    const btn=document.createElement('button');btn.type='button';btn.className='target';btn.style.width=size+'px';btn.style.height=size+'px';btn.style.left=x+'px';btn.style.top=y+'px';btn.setAttribute('aria-label','Target');
+    btn.addEventListener('pointerdown',e=>{
+      e.stopPropagation();e.preventDefault();
+      if(!running)return;
+      hits++;score+=100;updateHUD();spawnTarget();
+    });
+    arena.appendChild(btn);target=btn;
+  }
+  function tick(){
+    if(!running)return;
+    const left=endAt-Date.now();
+    if(left<=0){endGame();return}
+    updateHUD();raf=requestAnimationFrame(tick);
+  }
+  function start(){
+    running=true;score=0;hits=0;misses=0;startedAt=Date.now();endAt=startedAt+DURATION;
+    overlay.classList.add('hide');removeTarget();spawnTarget();updateHUD();
+    statusEl.textContent='Go — hit the targets';
+    tick();
+  }
+  function endGame(){
+    running=false;cancelAnimationFrame(raf);removeTarget();updateHUD();
+    if(score>best){best=score;try{localStorage.setItem('swatted-aim-best',String(best))}catch(e){}}
+    bestEl.textContent=best;
+    const acc=accuracy();
+    overlayTitle.innerHTML='Drill<br><em>complete.</em>';
+    overlayText.innerHTML='<div class="result-grid"><div><span>Score</span><b>'+score+'</b></div><div><span>Accuracy</span><b>'+acc+'%</b></div><div><span>Best</span><b>'+best+'</b></div></div>';
+    startBtn.innerHTML='Run it again <span>→</span>';
+    statusEl.textContent='Drill complete — '+score+' points';
+    overlay.classList.remove('hide');
+  }
+  arena.addEventListener('pointerdown',e=>{
+    if(!running)return;
+    if(e.target.closest('.target'))return;
+    misses++;updateHUD();
+  });
+  startBtn.addEventListener('click',start);
+  window.addEventListener('resize',()=>{if(running)spawnTarget()});
+  updateHUD();
+})();
+</script>
+</body>
+</html>

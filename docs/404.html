@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Swatted</title>
+  <meta name="theme-color" content="#060706">
+  <style>
+    html,body{margin:0;height:100%;background:#060706;color:#f3f7ff;font:16px/1.6 system-ui,sans-serif}
+    main{min-height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+    .code{font:700 12px/1 ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:#c6ff3d}
+    h1{margin:10px 0 6px;font-size:clamp(64px,16vw,140px);line-height:.9;letter-spacing:-.04em}
+    p{max-width:460px;margin:0 auto 22px;color:#b6bfad}
+    a{display:inline-block;padding:12px 22px;border-radius:999px;background:#c6ff3d;color:#080a05;font-weight:700;text-decoration:none}
+    a:hover{filter:brightness(1.08)}
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <span class="code">Error // 404</span>
+      <h1>LOST.</h1>
+      <p>This page bounced. The game may have moved, or the URL is wrong.</p>
+      <a id="home" href="/">Back to Swatted</a>
+    </div>
+  </main>
+  <script>
+    // 404.html is served at the bad URL, so work out the site root rather than
+    // trusting relative links. A project site lives at /<repo>/.
+    (function () {
+      var link = document.getElementById('home');
+      var first = location.pathname.split('/').filter(Boolean)[0] || '';
+      var candidates = [];
+      if (first) candidates.push('/' + first + '/');
+      candidates.push('/');
+      (async function () {
+        for (var i = 0; i < candidates.length; i += 1) {
+          try {
+            var response = await fetch(candidates[i], { cache: 'no-store' });
+            if (!response.ok) continue;
+            var html = await response.text();
+            // Only accept the arcade home page, not any page that happens to exist.
+            if (html.indexOf('data-page="home"') !== -1) {
+              link.href = candidates[i];
+              return;
+            }
+          } catch (error) {
+            /* try the next root */
+          }
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

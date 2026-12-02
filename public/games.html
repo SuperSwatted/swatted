@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Games — Swatted</title>
+  <meta name="description" content="Browse every unblocked browser game on Swatted. Arcade, puzzle, action, retro and more — each one has a live lobby chat.">
+  <meta name="theme-color" content="#060706">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/app.js" defer></script>
+  <script src="/js/games.js" defer></script>
+</head>
+<body data-page="games">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div>
+          <span class="eyebrow"><span class="live-dot"></span> The library</span>
+          <h1>All the <em>games.</em></h1>
+          <p>Every game runs in your browser and comes with a live lobby. Find something, click it, and see who else is playing.</p>
+        </div>
+        <span class="page-count"><b data-game-count>0</b> games loaded</span>
+      </div>
+    </section>
+
+    <section class="container games-page">
+      <div class="filter-bar">
+        <div class="filter-left" id="categoryFilters">
+          <button class="chip is-active" type="button" data-category="All">All</button>
+          <button class="chip" type="button" data-category="Arcade">Arcade</button>
+          <button class="chip" type="button" data-category="Action">Action</button>
+          <button class="chip" type="button" data-category="Puzzle">Puzzle</button>
+          <button class="chip" type="button" data-category="Casual">Casual</button>
+          <button class="chip" type="button" data-category="Retro">Retro</button>
+          <button class="chip" type="button" data-category="Strategy">Strategy</button>
+          <button class="chip" type="button" data-category="Multiplayer">Multiplayer</button>
+          <button class="chip" type="button" data-category="Other">Other</button>
+        </div>
+        <div class="filter-right">
+          <label class="search-box filter-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games">
+          </label>
+          <select class="select" id="gameSort" aria-label="Sort games">
+            <option value="trending">Trending</option>
+            <option value="online">Most players</option>
+            <option value="newest">Newest</option>
+            <option value="az">A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="games-result-line">
+        <span id="resultLine">Loading the library...</span>
+        <button class="section-link" type="button" id="resetFilters" style="border:0;background:none;padding:0;" hidden>Reset filters ↺</button>
+      </div>
+
+      <div class="games-grid" id="gamesGrid">
+        <div class="empty-state"><span class="empty-icon">⏳</span><h3>Pulling games from the server</h3><p>One second.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

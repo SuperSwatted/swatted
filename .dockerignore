@@ -1,0 +1,9 @@
+node_modules
+uploads/tmp
+.env
+.env.*
+!.env.example
+screenshots
+*.log
+.git
+.gitignore

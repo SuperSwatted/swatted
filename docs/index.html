@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="swatted-base" content="./">
+  <script src="./js/static-site.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swatted — Unblocked Games & Live Lobbies</title>
+  <meta name="description" content="Play unblocked browser games and chat with everyone in your lobby. Pick a display name, jump in, and play — no downloads, no accounts.">
+  <meta name="theme-color" content="#060706">
+  <meta property="og:title" content="Swatted — Unblocked Games & Live Lobbies">
+  <meta property="og:description" content="Browser games with a live lobby in every game. Pick a name. Jump in. Talk trash.">
+  <meta property="og:image" content="./assets/logo.png">
+  <link rel="icon" href="./assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+  <script src="./js/home.js" defer></script>
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="container">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span class="live-dot"></span> Browser arcade · live lobbies</span>
+          <h1>Play.<br>Chat.<br><em>Swatted.</em></h1>
+          <p class="hero-lede">
+            Unblocked games with a <strong>live lobby in every game</strong>. Pick a display name,
+            jump into a round, and talk to whoever else is playing. No downloads. No accounts.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./games/">
+              Browse games
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="./chat/">
+              <span class="live-dot"></span> Open the chat
+            </a>
+          </div>
+          <form class="hero-search" id="heroSearch" action="./games/" method="get">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            </span>
+            <input type="search" name="q" placeholder="Search games, genres, moods..." aria-label="Search games" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong data-stat-games>0</strong><span>Games loaded</span></div>
+            <div class="hero-stat"><strong data-stat-online>0</strong><span>In chat right now</span></div>
+            <div class="hero-stat"><strong data-stat-plays>0</strong><span>Rounds played</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <span class="hero-glow"></span>
+          <span class="hero-orbit"></span>
+          <div class="hero-logo-card">
+            <img src="./assets/logo.png" alt="">
+          </div>
+          <span class="hero-float hero-float-1"><b>●</b> 0 downloads</span>
+          <span class="hero-float hero-float-2"><b>●</b> Live lobby chat</span>
+          <span class="hero-float hero-float-3"><b>●</b> No account needed</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>New games weekly</span><span>Chat in every lobby</span><span>No downloads</span><span>No accounts</span><span>Play between classes</span><span>Pick a name and jump in</span><span>Swatted arcade</span><span>Live player count</span>
+        <span>New games weekly</span><span>Chat in every lobby</span><span>No downloads</span><span>No accounts</span><span>Play between classes</span><span>Pick a name and jump in</span><span>Swatted arcade</span><span>Live player count</span>
+      </div>
+    </div>
+
+    <div class="container home-content">
+      <div class="home-grid">
+        <div class="home-main">
+          <div class="section-head">
+            <div class="section-heading">
+              <span class="section-kicker">Hand-picked heat</span>
+              <h2 class="section-title">Trending now</h2>
+            </div>
+            <a class="section-link" href="./games/?sort=trending">View all <span>↗</span></a>
+          </div>
+
+          <div class="category-strip" aria-label="Game categories">
+            <a class="chip is-active" href="./games/">All games</a>
+            <a class="chip" href="./games/?category=Arcade">Arcade</a>
+            <a class="chip" href="./games/?category=Action">Action</a>
+            <a class="chip" href="./games/?category=Puzzle">Puzzle</a>
+            <a class="chip" href="./games/?category=Casual">Casual</a>
+            <a class="chip" href="./games/?category=Retro">Retro</a>
+            <a class="chip" href="./games/?category=Strategy">Strategy</a>
+            <a class="chip" href="./games/?category=Multiplayer">Multiplayer</a>
+          </div>
+
+          <div class="games-grid" id="trendingGrid">
+            <div class="empty-state"><span class="empty-icon">⏳</span><h3>Loading the good stuff</h3><p>Hang tight while we pull the games in.</p></div>
+          </div>
+
+          <div class="section-head" style="margin-top: 40px;">
+            <div class="section-heading">
+              <span class="section-kicker">The full stack</span>
+              <h2 class="section-title">All games</h2>
+            </div>
+            <a class="section-link" href="./games/">Open library <span>↗</span></a>
+          </div>
+          <div class="games-grid tight" id="homeGamesGrid"></div>
+        </div>
+
+        <aside class="home-rail">
+          <section class="rail-card">
+            <div class="rail-head">
+              <span class="rail-title"><span class="live-dot"></span> Live lobbies</span>
+              <a class="rail-link" href="./chat/">All rooms ↗</a>
+            </div>
+            <div class="live-list" id="liveLobbies">
+              <div class="rail-empty">Scanning the halls for players...</div>
+            </div>
+          </section>
+
+          <section class="rail-card rail-cta">
+            <span class="rail-kicker">No account. No email.</span>
+            <h3>Get in the lobby.</h3>
+            <p>Pick a name and talk to everyone playing the same game as you.</p>
+            <a class="btn btn-dark" href="./chat/">Open chat <span>→</span></a>
+          </section>
+
+          <section class="rail-card">
+            <div class="rail-head">
+              <span class="rail-title">How it works</span>
+            </div>
+            <div class="how-list">
+              <div class="how-item">
+                <span class="how-num">1</span>
+                <div><strong>Pick a display name</strong><p>That's all anyone sees. No signup, no email.</p></div>
+              </div>
+              <div class="how-item">
+                <span class="how-num">2</span>
+                <div><strong>Launch any game</strong><p>The lobby loads on the right side of the screen.</p></div>
+              </div>
+              <div class="how-item">
+                <span class="how-num">3</span>
+                <div><strong>Talk to your lobby</strong><p>Everyone in the same game lands in the same chat.</p></div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+</body>
+</html>

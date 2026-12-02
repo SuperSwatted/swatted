@@ -1,0 +1,12 @@
+node_modules/
+uploads/tmp/*
+!uploads/tmp/.gitkeep
+data/covers/*
+!data/covers/.gitkeep
+.env
+deploy/public-url.txt
+npm-debug.log*
+
+# Build artifacts (docs/ is the GitHub Pages build and is committed)
+dist/
+swatted-deploy.zip
