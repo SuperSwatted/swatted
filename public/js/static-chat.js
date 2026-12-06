@@ -150,6 +150,9 @@
       heartbeatTimer: null,
       connectWatchdog: null,
       lastAnnouncedRoom: null,
+      historySynced: false,
+      liveStartIndex: 0,
+      postJoinAnchor: null,
     };
 
     container.innerHTML =
@@ -327,6 +330,9 @@
       els.messages.innerHTML = '';
       state.messages = [];
       state.seenIds = new Set();
+      state.historySynced = false;
+      state.liveStartIndex = 0;
+      state.postJoinAnchor = null;
     }
 
     function renderEmpty() {
@@ -356,6 +362,7 @@
       var item = document.createElement('div');
       item.className = 'chat-system';
       item.textContent = text;
+      if (!state.postJoinAnchor) state.postJoinAnchor = item;
       els.messages.appendChild(item);
       scrollToBottom();
     }
@@ -396,18 +403,6 @@
       return item;
     }
 
-    function renderAllMessages() {
-      els.messages.innerHTML = '';
-      if (!state.messages.length) {
-        renderEmpty();
-        return;
-      }
-      state.messages.forEach(function (msg) {
-        els.messages.appendChild(buildMessageEl(msg));
-      });
-      scrollToBottom();
-    }
-
     function appendMessage(message, opts) {
       opts = opts || {};
       if (!message || typeof message.id !== 'string' || state.seenIds.has(message.id)) return false;
@@ -420,7 +415,7 @@
         name: name,
         color: safeColor(message.color, name),
         text: text,
-        ts: Number(message.ts) || Date.now(),
+        ts: opts.useLocalTime ? Date.now() : Number(message.ts) || Date.now(),
       };
 
       var stick = scrollIfNearBottom();
@@ -435,22 +430,31 @@
         state.seenIds.delete(first);
       }
 
-      var last = state.messages[state.messages.length - 1];
-      state.messages.push(normalized);
+      var item = buildMessageEl(normalized);
+      if (opts.fromHistory) {
+        var insertAt = Math.min(state.liveStartIndex, state.messages.length);
+        state.messages.splice(insertAt, 0, normalized);
+        state.liveStartIndex += 1;
+        if (state.postJoinAnchor && state.postJoinAnchor.parentNode === els.messages) {
+          els.messages.insertBefore(item, state.postJoinAnchor);
+        } else {
+          els.messages.appendChild(item);
+        }
+      } else {
+        state.messages.push(normalized);
+        if (opts.isCached) state.liveStartIndex = state.messages.length;
+        if (opts.isLive && !state.postJoinAnchor) state.postJoinAnchor = item;
+        els.messages.appendChild(item);
+      }
+
       if (state.messages.length > MAX_HISTORY) {
+        var overflow = state.messages.length - MAX_HISTORY;
         state.messages = state.messages.slice(-MAX_HISTORY);
+        state.liveStartIndex = Math.max(0, state.liveStartIndex - overflow);
       }
       if (!opts.skipSave) writeCachedHistory(state.room, state.messages);
 
-      if (last && normalized.ts < last.ts) {
-        state.messages.sort(function (a, b) {
-          return a.ts - b.ts;
-        });
-        renderAllMessages();
-      } else {
-        els.messages.appendChild(buildMessageEl(normalized));
-        if (stick) scrollToBottom();
-      }
+      if (stick) scrollToBottom();
       return true;
     }
 
@@ -518,7 +522,7 @@
       var cached = readCachedHistory(state.room);
       if (cached.length) {
         cached.forEach(function (msg) {
-          appendMessage(msg, { skipSave: true });
+          appendMessage(msg, { skipSave: true, isCached: true });
         });
         setTimeout(scrollToBottom, 20);
       } else {
@@ -613,7 +617,7 @@
       if (!data || typeof data !== 'object') return;
 
       if (kind === 'msg') {
-        appendMessage(data);
+        appendMessage(data, { isLive: true, useLocalTime: true });
         return;
       }
 
@@ -652,11 +656,15 @@
       }
 
       if (kind === 'history-res') {
+        if (state.historySynced) return;
         if (data.target && data.target !== clientId) return;
         if (!Array.isArray(data.messages)) return;
+        state.historySynced = true;
+        var added = false;
         data.messages.forEach(function (msg) {
-          appendMessage(msg);
+          if (appendMessage(msg, { fromHistory: true, skipSave: true })) added = true;
         });
+        if (added) writeCachedHistory(state.room, state.messages);
       }
     }
 
@@ -792,7 +800,7 @@
         text: text,
         ts: now,
       };
-      appendMessage(message);
+      appendMessage(message, { isLive: true });
       publish(roomTopic(state.room, 'msg'), message);
       els.input.value = '';
       els.input.style.height = 'auto';
