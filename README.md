@@ -308,6 +308,15 @@ What needs a server and is replaced or disabled on GitHub Pages:
 Re-run `npm run build:pages` and commit `docs/` after adding or changing games. The
 Node deployment is unaffected and keeps the live chat and admin panel.
 
+### Netlify (static, no server)
+
+The included [netlify.toml](netlify.toml) configures Netlify to publish `docs/` directly with no build step required:
+
+1. Connect the GitHub repository in Netlify (**Add new site → Import an existing project**); Netlify detects `netlify.toml` and publishes `docs/`.
+2. Or drag and drop the `docs/` folder onto **Netlify Drop** (`docs/_headers` is included for static headers).
+
+All games, search/filters, display names, and serverless live chat work on Netlify without a Node server.
+
 ### Nginx example
 
 If you use Nginx instead of Caddy:

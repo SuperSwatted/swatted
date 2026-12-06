@@ -218,6 +218,9 @@ function main() {
   // GitHub Pages runs Jekyll by default; this keeps every file as-is.
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 
+  // Netlify Drop headers when deploying docs/ directly without netlify.toml.
+  fs.writeFileSync(path.join(OUT, '_headers'), '/data/games.json\n  Cache-Control: no-cache\n');
+
   let files = 0;
   const walk = (dir) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

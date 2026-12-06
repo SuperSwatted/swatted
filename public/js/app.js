@@ -211,7 +211,6 @@
           <div class="footer-col">
             <span class="footer-title">Site</span>
             <a href="${url('/admin')}">Admin</a>
-            <a href="${url('/api/games')}" target="_blank" rel="noreferrer">Game API</a>
             <span class="footer-muted">v1.0</span>
           </div>
         </div>
